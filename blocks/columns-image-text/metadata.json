@@ -1,0 +1,16 @@
+{
+  "variantName": "columns-image-text",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "On a dark (#1e1e1e) section: large photo left, large light H2, paragraph and circled-arrow action link right; stacks on mobile.",
+  "contentPattern": "Two fixed columns: image | text",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Promotional split: one row with an image cell and a text cell (H2, paragraph, action link). Authored order is kept; the image can be first or second.",
+  "authoring": {
+    "rows": [
+      "One row, two cells: cell 1 an image; cell 2 an H2, a paragraph and an action link."
+    ]
+  },
+  "reuseGuidance": "Use for image-plus-copy promos (often in a dark section). For more than two columns or mixed content use the base columns block."
+}

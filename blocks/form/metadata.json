@@ -1,0 +1,18 @@
+{
+  "variantName": "form",
+  "baseBlock": "form",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Inline email input with pill 'Sign up' button, centered on a light grey section.",
+  "contentPattern": "Email newsletter signup form",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Simple authored form, one row per field. Columns: Label | Type (email, text, tel, textarea, hidden, submit) | Name | Required ('required') | Placeholder (or value for hidden fields). Optional config rows: 'action | <URL>', 'method | post', 'target | _blank'.",
+  "authoring": {
+    "rows": [
+      "Email address | email | email | required",
+      "Sign up | submit",
+      "action | https://example.com/subscribe (optional; without it the form shows a thank-you message and stays on the page)"
+    ]
+  },
+  "reuseGuidance": "Use for small signup or contact forms authored as a table. Not a replacement for complex multi-step forms."
+}

@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "va-gov": {
+      "previewOrg": "adobedrago",
+      "previewSite": "va-gov",
+      "contentHostUrl": "https://content.da.live/adobedrago/va-gov/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

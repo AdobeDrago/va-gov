@@ -1,0 +1,116 @@
+/* columns-image-text: values from https://www.va.gov/ #homepage-app-section computed styles */
+
+.columns-image-text .columns-image-text-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(2rem, 6vw, 6rem);
+  font-family: var(--body-font-family);
+  font-weight: 400;
+}
+
+/* photo: fills its column, cropped with object-fit */
+.columns-image-text .columns-image-text-image {
+  position: relative;
+  min-width: 0;
+  min-height: 22rem;
+  align-self: stretch;
+  overflow: hidden;
+}
+
+.columns-image-text .columns-image-text-image picture {
+  display: block;
+}
+
+.columns-image-text .columns-image-text-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* copy */
+.columns-image-text .columns-image-text-text {
+  min-width: 0;
+  max-width: 34rem;
+  align-self: center;
+}
+
+.columns-image-text .columns-image-text-text h2 {
+  margin: 0;
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.columns-image-text .columns-image-text-text p {
+  max-width: 30rem;
+  margin: 1.5rem 0 0;
+  font-size: var(--body-font-size-m);
+  line-height: 1.55;
+  color: #f5f5f4c7;
+  text-wrap: pretty;
+}
+
+/* action link (va-link-action, reverse variant) */
+.columns-image-text .columns-image-text-text p.columns-image-text-action-wrapper {
+  max-width: none;
+  margin-top: 2.25rem;
+  line-height: 22.4px;
+  color: inherit;
+}
+
+main .section .columns-image-text a.columns-image-text-action:any-link {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 8px 0;
+  color: #fff;
+  font-weight: 700;
+  line-height: 22.4px;
+  text-decoration: underline;
+  transition: 0.2s ease-in-out;
+}
+
+main .section .columns-image-text a.columns-image-text-action::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z' fill='%23000'/%3E%3C/svg%3E") center / 24px 24px no-repeat currentcolor;
+  transition: 0.2s ease-in-out;
+}
+
+main .section .columns-image-text a.columns-image-text-action:hover {
+  color: #face00;
+}
+
+main .section .columns-image-text a.columns-image-text-action:focus-visible {
+  outline: 2px solid #face00;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  main .section .columns-image-text a.columns-image-text-action:any-link {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* side by side from the source breakpoint (47.99rem max-width stacks) */
+@media (width >= 768px) {
+  .columns-image-text .columns-image-text-row {
+    flex-flow: row wrap;
+  }
+
+  .columns-image-text .columns-image-text-image,
+  .columns-image-text .columns-image-text-text {
+    flex: 1 1 0;
+  }
+}

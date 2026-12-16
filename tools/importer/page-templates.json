@@ -1,0 +1,108 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.va.gov/"
+      ],
+      "representativeUrl": "https://www.va.gov/",
+      "description": "VA.gov homepage: hero with search, top pages grid, app promotion, newsletter signup",
+      "blocks": [
+        {
+          "name": "hero-video-search",
+          "instances": [
+            "#homepage-hero-section > div.ebQNYG_heroFrame",
+            "#homepage-hero-section > div[class*='heroFrame']"
+          ]
+        },
+        {
+          "name": "cards-numbered",
+          "instances": [
+            "#homepage-top-pages-section > ol.ebQNYG_topGrid",
+            "#homepage-top-pages-section > ol"
+          ]
+        },
+        {
+          "name": "columns-image-text",
+          "instances": [
+            "#homepage-app-section"
+          ]
+        },
+        {
+          "name": "form",
+          "instances": [
+            "#homepage-newsletter-section > form",
+            "#homepage-newsletter-section form"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "hero",
+          "selector": [
+            "#homepage-hero-section",
+            "section.ebQNYG_hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-video-search"
+          ],
+          "defaultContent": [
+            "#homepage-hero-section > div.ebQNYG_veteransFirstBanner",
+            "#homepage-hero-section > div[class*='veteransFirstBanner']"
+          ]
+        },
+        {
+          "id": "section-2",
+          "name": "top-pages",
+          "selector": [
+            "#homepage-top-pages-section",
+            "section.ebQNYG_topPages"
+          ],
+          "style": "off-white",
+          "blocks": [
+            "cards-numbered"
+          ],
+          "defaultContent": [
+            "#homepage-top-pages"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "app-promotion",
+          "selector": [
+            "div.ebQNYG_appBand",
+            "#homepage-app-section"
+          ],
+          "style": "dark",
+          "blocks": [
+            "columns-image-text"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "newsletter-signup",
+          "selector": [
+            "#homepage-newsletter-section",
+            "section.ebQNYG_newsletter"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "form"
+          ],
+          "defaultContent": [
+            "#homepage-newsletter-section > h2",
+            "#homepage-newsletter-section > p",
+            "#homepage-newsletter-section > div.ebQNYG_feedbackRow"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

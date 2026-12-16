@@ -1,0 +1,17 @@
+{
+  "variantName": "hero-video-search",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-bleed photo/video background with dark scrim; centered white H1; pill-shaped search input; white pill Sign in button and underlined Get started link; scroll cue; pause motion control for the video.",
+  "contentPattern": "Background media + centered heading + search + two CTAs",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Homepage hero with full-bleed background still (desktop and optional phone image), optional background video, a centered H1, an embedded site search field and one primary and one secondary call to action.",
+  "authoring": {
+    "rows": [
+      "Row 1: desktop background image; optional second image used on phones (max-width 767px); optional link to an .mp4/.webm background video.",
+      "Row 2: H1 heading; a paragraph with a link to the search page (e.g. /search/?query=) whose link text becomes the search placeholder; a paragraph with the CTA links (first is primary, the rest secondary)."
+    ]
+  },
+  "reuseGuidance": "Use for top-of-page heroes that combine background media with a site search field. For plain heroes without search use the base hero block."
+}

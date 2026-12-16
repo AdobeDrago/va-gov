@@ -1,0 +1,51 @@
+/* Brand tokens extracted from https://www.va.gov/ (migration-work/brand.json) */
+:root {
+  /* colors */
+  --background-color: #fff;
+  --text-color: #1b1b1b;
+  --text-muted-color: #565c65;
+  --link-color: #181818;
+  --link-hover-color: #181818;
+  --light-color: #f0f0f0;
+  --dark-color: #1e1e1e;
+  --off-white-color: #fefdfc;
+  --on-dark-color: #f5f5f4;
+
+  /* fonts */
+  --body-font-family: 'Public Sans', public-sans-fallback, 'Helvetica Neue', helvetica, roboto, arial, sans-serif;
+  --heading-font-family: 'Public Sans', public-sans-fallback, 'Helvetica Neue', helvetica, roboto, arial, sans-serif;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 14px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: clamp(18px, 1.8vw, 22px);
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* layout */
+  --content-max-width: 1250px;
+  --section-padding-block: clamp(48px, 6vw, 80px);
+  --section-padding-inline: 16px;
+  --section-heading-gap: clamp(24px, 3vw, 40px);
+
+  /* nav height */
+  --nav-height: 64px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --section-padding-inline: 32px;
+  }
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: 60px;
+  }
+}

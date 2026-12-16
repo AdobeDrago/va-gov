@@ -1,0 +1,16 @@
+{
+  "variantName": "cards-numbered",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Text-only grid, 3 columns on desktop wrapping to fewer on small screens; each item has a thin top rule, small number (01, 02 ...), title with hover arrow, short grey description.",
+  "contentPattern": "Ordered list of numbered link items",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Ordered list of top tasks or pages: one row per item, each with a linked title and a short description. Numbers (01, 02, ...) are added automatically in authored order.",
+  "authoring": {
+    "rows": [
+      "One row per item, a single cell: a paragraph (or h3) containing the title link, then a description paragraph."
+    ]
+  },
+  "reuseGuidance": "Use for text-only numbered link lists. For cards with images use the base cards block."
+}

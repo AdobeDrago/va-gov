@@ -1,0 +1,143 @@
+/* cards-numbered: values from https://www.va.gov/ #homepage-top-pages-section ol.ebQNYG_topGrid */
+
+/* list grid: 1 column up to 640px (40rem) */
+.cards-numbered .cards-numbered-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--link-color);
+}
+
+/* each item: the whole card is the hover/click target (title link is stretched over it) */
+.cards-numbered .cards-numbered-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.625rem, 1.4vw, 1rem);
+  box-sizing: border-box;
+  min-height: clamp(4.5rem, 6vw, 5.5rem);
+  height: 100%;
+  margin: 0;
+  padding: clamp(0.75rem, 1.2vw, 1rem) 2.5rem clamp(0.5rem, 0.8vw, 0.625rem) 0;
+  border-top: 1px solid #18181829;
+  transition: border-color 0.22s ease;
+}
+
+.cards-numbered .cards-numbered-number {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #1818189e;
+}
+
+.cards-numbered .cards-numbered-body {
+  display: block;
+}
+
+.cards-numbered .cards-numbered-heading {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.cards-numbered .cards-numbered-title:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 0.75rem);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--link-color);
+  text-decoration: none;
+  outline: none;
+}
+
+/* stretched link: the whole card is clickable, like the source card link */
+.cards-numbered .cards-numbered-title::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* decorative arrow; on mobile it is always visible at the top right */
+.cards-numbered .cards-numbered-title::after {
+  content: '\2192' / '';
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--link-color);
+}
+
+.cards-numbered .cards-numbered-description {
+  display: block;
+  margin: 0.375rem 0 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #1818189e;
+}
+
+/* hover / keyboard focus: rule darkens */
+.cards-numbered .cards-numbered-item:hover,
+.cards-numbered .cards-numbered-item:has(.cards-numbered-title:focus-visible) {
+  border-top-color: var(--link-color);
+}
+
+.cards-numbered .cards-numbered-item:has(.cards-numbered-title:focus-visible) {
+  outline: 2px solid #face00;
+  outline-offset: 2px;
+}
+
+/* 2 columns from 641px */
+@media (width > 40rem) {
+  .cards-numbered .cards-numbered-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(2rem, 3vw, 3rem);
+  }
+
+  .cards-numbered .cards-numbered-item {
+    padding-right: 0;
+  }
+
+  /* arrow sits beside the title and is revealed on hover/focus */
+  .cards-numbered .cards-numbered-title::after {
+    position: static;
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+
+  .cards-numbered .cards-numbered-item:hover .cards-numbered-title::after,
+  .cards-numbered .cards-numbered-item:has(.cards-numbered-title:focus-visible) .cards-numbered-title::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 3 columns from 961px */
+@media (width > 60rem) {
+  .cards-numbered .cards-numbered-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width > 40rem) {
+  .cards-numbered .cards-numbered-title::after {
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
