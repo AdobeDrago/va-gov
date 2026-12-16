@@ -5,6 +5,8 @@ function pad(n) {
 export default function decorate(block) {
   const ol = document.createElement('ol');
   ol.className = 'cards-numbered-list';
+  // Safari drops list semantics from a list styled with list-style: none and display: grid
+  ol.setAttribute('role', 'list');
 
   [...block.children].forEach((row, i) => {
     const li = document.createElement('li');

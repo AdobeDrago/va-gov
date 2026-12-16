@@ -39,7 +39,11 @@ function buildMedia(cell) {
   // The still shown at this viewport is the LCP image: load it eagerly at high priority. The
   // still for the other breakpoint is hidden by CSS; lazy loading keeps it from being fetched.
   const shownIndex = pictures.length > 1 && window.matchMedia(PHONE_QUERY).matches ? 1 : 0;
-  pictures.forEach((pic, i) => {
+  // The shown still goes first: the page loader treats the section's first image as the LCP
+  // candidate and forces it to load eagerly.
+  const ordered = pictures.map((pic, i) => [pic, i]);
+  if (shownIndex) ordered.reverse();
+  ordered.forEach(([pic, i]) => {
     const shown = i === shownIndex;
     const optimized = optimize(pic, shown);
     if (pictures.length > 1) {
@@ -68,6 +72,11 @@ function buildMedia(cell) {
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.setAttribute('aria-hidden', 'true');
+    // Set before the source is attached: a video that won't autoplay (hidden on phones, or
+    // reduced motion) isn't downloaded until the visitor presses play.
+    const willAutoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      && !window.matchMedia(PHONE_QUERY).matches;
+    video.preload = willAutoplay ? 'auto' : 'none';
     const poster = media.querySelector('img');
     if (poster) video.poster = poster.currentSrc || poster.src;
     const source = document.createElement('source');
@@ -154,8 +163,8 @@ function buildMotionToggle(video, block) {
   button.type = 'button';
   button.className = 'hero-video-search-motion';
   const setState = (paused) => {
+    // the label names the action; no aria-pressed, which would repeat (and contradict) it
     button.textContent = paused ? 'Play motion' : 'Pause motion';
-    button.setAttribute('aria-pressed', paused ? 'true' : 'false');
     button.classList.toggle('is-paused', paused);
     block.classList.toggle('motion-on', !paused);
   };

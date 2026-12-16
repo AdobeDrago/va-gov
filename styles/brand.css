@@ -10,6 +10,7 @@
   --dark-color: #1e1e1e;
   --off-white-color: #fefdfc;
   --on-dark-color: #f5f5f4;
+  --focus-color: #face00;
 
   /* fonts */
   --body-font-family: 'Public Sans', public-sans-fallback, 'Helvetica Neue', helvetica, roboto, arial, sans-serif;

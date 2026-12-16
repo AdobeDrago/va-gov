@@ -114,6 +114,12 @@ a:hover {
   text-decoration: underline;
 }
 
+/* VA.gov focus ring: visible on light and dark backgrounds */
+main a:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
 /* buttons */
 p.button-wrapper {
   margin: 12px 0;
