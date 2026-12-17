@@ -1,20 +1,304 @@
+/* footer: mobile-first base (callout + accordion), link columns from 900px */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  position: relative;
+  background-color: #000;
+  box-shadow: 0 450px 0 450px #000;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer-inner {
+  box-sizing: border-box;
+  padding: 0 0 20px;
+}
+
+footer .footer h2 {
+  margin: 0;
+  padding: 0 0 8px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 17.6px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+footer .footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.6;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+/* same-page dialog trigger (built in footer.js) renders like a link */
+footer .footer .footer-dialog-trigger {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* links and the dialog trigger share the VA footer link treatment */
+footer .footer a:any-link,
+footer .footer .footer-dialog-trigger {
+  color: #fff;
+  text-decoration: underline;
+  transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
+
+footer .footer a:focus-visible,
+footer .footer .footer-dialog-trigger:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* small-screen callout bar (crisis line) */
+footer .footer-callout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 6px;
+  padding: 4px;
+  background-color: #8b0a03;
+  text-align: center;
+}
+
+footer .footer .footer-callout .footer-dialog-trigger {
+  display: block;
+  line-height: 25.6px;
+  text-decoration: none;
+}
+
+footer .footer-callout-arrow {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  vertical-align: -2px;
+}
+
+/* link columns (large screens only) */
+footer .footer-columns {
+  display: none;
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+footer .footer-column {
+  margin: 32px 0 0;
+}
+
+footer .footer-column h2 {
+  padding-bottom: 16px;
+}
+
+footer .footer-column a:any-link {
+  display: inline-block;
+  margin: 4px 0;
+}
+
+footer .footer-column a:hover,
+footer .footer-column .footer-dialog-trigger:hover {
+  color: #ffbe2e;
+}
+
+/* small-screen accordion (link columns + band) */
+footer .footer .footer-accordion {
+  line-height: 25.6px;
+}
+
+footer .footer-accordion-item {
+  margin: 0 0 6px;
+}
+
+footer .footer-accordion-toggle {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px 8px;
+  border: 0;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  background: #000 url("plus-white.svg") no-repeat calc(100% - 20px) 50% / 15px auto;
+  color: #fff;
+  font: inherit;
+  line-height: 25.6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+footer .footer-accordion-toggle[aria-expanded="true"] {
+  background-image: url("minus-white.svg");
+}
+
+footer .footer-accordion-toggle:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+footer .footer-accordion-panel {
+  display: none;
+  padding: 15px 20px;
+}
+
+/* titled band (language assistance): accordion item on small screens */
+footer .footer-band {
+  box-sizing: border-box;
+  margin: 0 0 6px;
+}
+
+/* keep the toggle gap from collapsing into the band margin */
+footer .footer .footer-band {
+  display: flow-root;
+}
+
+footer .footer-band h2 {
+  display: none;
+}
+
+footer .footer-band .footer-accordion-toggle {
+  margin-bottom: 16px;
+}
+
+footer .footer-band .footer-accordion-panel {
+  padding: 15px 20px 0 12px;
+}
+
+footer .footer-accordion-panel h2 {
+  padding-bottom: 8px;
+}
+
+footer .footer-column ul + h2 {
+  margin-top: 16px;
+  padding-bottom: 8px;
+}
+
+footer .footer-accordion-panel ul + h2 {
+  margin-top: 16px;
+}
+
+footer .footer-accordion-toggle[aria-expanded="true"] ~ .footer-accordion-panel {
+  display: block;
+}
+
+footer .footer-accordion-item li {
+  margin: 0 0 8px;
+}
+
+footer .footer-accordion-item a:any-link {
+  display: inline-block;
+  margin: 4px 0;
+}
+
+footer .footer-accordion-item a:hover {
+  color: #ffbe2e;
+}
+
+footer .footer .footer-dialog-trigger:hover {
+  background-color: rgb(0 0 0 / 5%);
+}
+
+/* inline lists (language band + legal row) with "|" separators */
+footer .footer-inline-list li {
+  display: inline-block;
+  margin: 0 0 4px;
+}
+
+footer .footer-inline-list li:last-child {
+  margin-bottom: 0;
+}
+
+footer .footer-inline-list li:not(:last-child)::after {
+  content: "|";
+  padding: 0 10px;
+}
+
+footer .footer-band a:hover,
+footer .footer-legal a:hover {
+  color: #fff;
+  background-color: rgb(0 0 0 / 5%);
+}
+
+/* brand row */
+footer .footer-brand {
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 8px 32px;
+}
+
+footer .footer-brand a:any-link {
+  display: inline-block;
+  color: #005ea2;
+  vertical-align: top;
+}
+
+footer .footer-brand a:hover {
+  color: #fff;
+  background-color: rgb(0 0 0 / 5%);
+}
+
+footer .footer-brand img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* legal links row */
+footer .footer-legal {
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+footer .footer-legal ul {
+  padding-bottom: 48px;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-inner {
+    padding: 20px 10px 0;
+  }
+
+  footer .footer-callout,
+  footer .footer .footer-accordion {
+    display: none;
+  }
+
+  footer .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  footer .footer .footer-band {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px 8px 12px 0;
+    border-top: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+  }
+
+  footer .footer-band h2 {
+    display: block;
+  }
+
+  footer .footer-band .footer-accordion-toggle {
+    display: none;
+  }
+
+  footer .footer-band .footer-accordion-panel {
+    display: block;
+    padding: 0;
   }
 }
