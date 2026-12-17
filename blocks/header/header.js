@@ -1,3 +1,5 @@
+import normalizeFragment from '../../scripts/fragment-normalize.js';
+
 // desktop layout breakpoint (mobile-first: below this the bar shows the Menu toggle)
 const isDesktop = window.matchMedia('(width >= 900px)');
 
@@ -21,9 +23,7 @@ async function fetchNavSections() {
   if (!resp.ok) resp = await fetch('/nav.plain.html');
   if (!resp.ok) return null;
   const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
-  doc.querySelectorAll('img[src]').forEach((img) => {
-    img.setAttribute('src', new URL(img.getAttribute('src'), resp.url).href);
-  });
+  normalizeFragment(doc, resp.url);
   return [...doc.body.children].map((section) => document.importNode(section, true));
 }
 

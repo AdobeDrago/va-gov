@@ -96,7 +96,8 @@ footer .footer-column {
 }
 
 footer .footer-column h2 {
-  padding-bottom: 16px;
+  margin-top: 16px;
+  padding-bottom: 8px;
 }
 
 footer .footer-column a:any-link {
@@ -173,16 +174,23 @@ footer .footer-band .footer-accordion-panel {
 }
 
 footer .footer-accordion-panel h2 {
-  padding-bottom: 8px;
-}
-
-footer .footer-column ul + h2 {
   margin-top: 16px;
   padding-bottom: 8px;
 }
 
-footer .footer-accordion-panel ul + h2 {
-  margin-top: 16px;
+/* every heading after the first in a column/panel; the twin selector keeps the first heading
+   identifiable inside the editor canvas, which wraps each heading in .prosemirror-editor */
+footer .footer-column > h2:first-child,
+footer .footer-column > .prosemirror-editor:first-child h2 {
+  margin-top: 0;
+  padding-bottom: 16px;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- different container than the column rule above */
+footer .footer-accordion-panel > h2:first-child,
+footer .footer-accordion-panel > .prosemirror-editor:first-child h2 {
+  margin-top: 0;
+  padding-bottom: 8px;
 }
 
 footer .footer-accordion-toggle[aria-expanded="true"] ~ .footer-accordion-panel {

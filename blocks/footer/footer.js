@@ -1,3 +1,5 @@
+import normalizeFragment from '../../scripts/fragment-normalize.js';
+
 /**
  * Fetches the footer fragment and returns its top-level section elements.
  * Metadata-independent: /content first (local preview), then the site root (DA/EDS).
@@ -9,9 +11,7 @@ async function fetchFooterSections() {
   if (!resp.ok) resp = await fetch('/footer.plain.html');
   if (!resp.ok) return [];
   const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
-  doc.querySelectorAll('img[src]').forEach((img) => {
-    img.setAttribute('src', new URL(img.getAttribute('src'), resp.url).href);
-  });
+  normalizeFragment(doc, resp.url);
   return [...doc.body.children].map((section) => document.importNode(section, true));
 }
 

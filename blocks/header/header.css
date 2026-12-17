@@ -644,11 +644,13 @@ header .header .crisis-line-logo {
   margin: 5px 9px 0 0;
 }
 
-header .header .crisis-line-body > p {
+header .header .crisis-line-body p {
   margin: 16px 0;
 }
 
-header .header .crisis-line-body > p:last-child {
+/* last paragraph; the twin selector reaches it inside the editor's .prosemirror-editor wrapper */
+header .header .crisis-line-body > p:last-child,
+header .header .crisis-line-body > .prosemirror-editor:last-child p {
   margin-bottom: 0;
 }
 
